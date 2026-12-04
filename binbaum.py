@@ -12,7 +12,7 @@ class Binbaum:
         self.baum = None
 
     def istleer(self):
-        return self.baum == None
+        return self.baum is None
 
     def einfuegen(self,el):
         self.baum= self._einf(self.baum,el)
@@ -32,11 +32,11 @@ class Binbaum:
     def _showtree (self, baum, h):
         if baum:
            self._showtree (baum.rechts,h+1)
-           for i in range (h) : print("\t", end=' ')
-           print(str (baum.inhalt) + " --< ")
+           for _ in range (h) : print("\t", end=' ')
+           print(f"{baum.inhalt} --<")
            self._showtree (baum.links,h+1)
         else :
-           for i in range (h) : print("\t", end=' ')
+           for _ in range (h) : print("\t", end=' ')
            print("-Leer")
 
 if __name__=="__main__":
