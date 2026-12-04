@@ -23,7 +23,18 @@ class Binbaum:
         elif baum.inhalt < el:   baum.rechts = self._einf(baum.rechts,el)
         else:                    baum.links  = self._einf(baum.links,el)
         return baum
-        
+    
+    def hoehe(self):
+        return self._hoehe(self.baum)
+    
+    def _hoehe(self, baum):
+        if not baum:
+            return 0
+        return 1 + max(self._hoehe(baum.links), self._hoehe(baum.rechts))
+    
+    def ordnen():
+        pass
+    
     def show (self):
         if self.baum :            
             self._showtree (self.baum, 0)
@@ -39,14 +50,3 @@ class Binbaum:
            for _ in range (h) : print("\t", end=' ')
            print("-Leer")
 
-if __name__=="__main__":
-    b= Binbaum()
-    b.show()
-    for val in [7,6,1,4,2,5,3,11]:        
-        b.einfuegen(val)
-        print("einfuegen ",val,"\n\n")
-        b.show()
-        print("\n\n")
-        
-    b.show()
-   
