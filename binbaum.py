@@ -26,14 +26,30 @@ class Binbaum:
     
     def hoehe(self):
         return self._hoehe(self.baum)
-    
     def _hoehe(self, baum):
         if not baum:
             return 0
         return 1 + max(self._hoehe(baum.links), self._hoehe(baum.rechts))
     
-    def ordnen():
+    def ordnen(self):
         pass
+    def traversierung_baum(self): 
+        res = ""
+        for i in range(self.hoehe()):
+            kinder = self.get_kinder(1, i + 1, self.baum)
+            if not kinder:
+                continue
+
+            res += f"{i}{kinder}"
+        return res
+    
+    def get_kinder(self, tiefe, soll, baum):  
+        if not baum:
+            return ""     
+        if tiefe == soll and isinstance(baum.inhalt, str) and len(baum.inhalt) == 1:
+            return baum.inhalt
+        return f"{self.get_kinder(tiefe+1, soll, baum.links)}" + f"{self.get_kinder(tiefe+1, soll, baum.rechts)}"
+
     
     def show (self):
         if self.baum :            
