@@ -1,8 +1,9 @@
 class Knoten:
-    def __init__(self, inhalt):
+    def __init__(self, inhalt, haufigkeit):
         self.inhalt = inhalt
         self.rechts = None
         self.links = None
+        self.haufigkeit = haufigkeit
     def ist_blatt(self):
         if self.links or self.rechts:
             return False
