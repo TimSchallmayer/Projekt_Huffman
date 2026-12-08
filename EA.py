@@ -1,6 +1,9 @@
 from pathlib import Path
 import tkinter as tk
 from tkinter import ttk
+from haeufigkeit import *
+from V import *
+from binbaum import *
 
 fenster = tk.Tk()
 fenster.title("Huffman-Codierung")
@@ -10,7 +13,7 @@ fenster_icon = tk.PhotoImage(file=str(Path(__file__).with_name("icon.png")))
 fenster.iconphoto(True, fenster_icon)
 
 
-eingabe_var = tk.StringVar(value="")
+eingabe_var = tk.StringVar(value="Text")
 baumkey_var = tk.StringVar(value="Noch kein Baumkey")
 haeufigkeiten_var = tk.StringVar(value="Noch keine Häufigkeiten")
 ersparnis_var = tk.StringVar(value="Noch keine Berechnung")
@@ -25,8 +28,16 @@ def zeige_ausgaben(baumkey, kodierte_nachricht, haeufigkeiten, ersparnis):
 
 
 def enter_klick():
-    # Eingabe mit eingabe_var.get() auslesen und hier verarbeiten.
-    pass
+    input = eingabe_var.get().lower()
+    data = haeufigkeit(input)
+    baum = erstelle_baum(data)
+    baumkey = baum.traversierung_baum()
+    codierte_nachricht = ""
+    for i in input:
+        codierte_nachricht += zeichencode(baum.baum, i)
+    ersparnis = round(1 - (len(codierte_nachricht) / (len(input)*8)), 5)
+    zeige_ausgaben(baumkey, codierte_nachricht, data, f"{ersparnis} %")
+    return
 
 
 hauptbereich = ttk.Frame(fenster, padding=12)
@@ -96,7 +107,6 @@ ttk.Label(
 ersparnis_bereich = ttk.LabelFrame(hauptbereich, text="Ersparnis", padding=8)
 ersparnis_bereich.grid(row=5, column=0, sticky="ew")
 ttk.Label(
-    ersparnis_bereich, textvariable=ersparnis_var, anchor="w"
-).grid(row=0, column=0, sticky="ew")
+    ersparnis_bereich, textvariable=ersparnis_var, anchor="w").grid(row=0, column=0, sticky="ew")
 
 fenster.mainloop()

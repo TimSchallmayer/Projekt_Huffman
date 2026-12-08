@@ -1,7 +1,8 @@
-from binbaum import Knoten
+from binbaum import *
 
 
-def codieren(data):
+def erstelle_baum(data):
+    huffman_baum = Binbaum()
     liste_knoten = []
     for zeichen, frequenz in data.items():
         liste_knoten.append(Knoten(zeichen, frequenz))
@@ -20,6 +21,22 @@ def codieren(data):
         liste_knoten.sort(key=lambda knoten: knoten.haufigkeit)
 
     if liste_knoten:
-
-        return liste_knoten[0] 
+        huffman_baum.baum = liste_knoten[0]
+        return huffman_baum
     return None
+
+def zeichencode(baum, zeichen):
+    code = ""
+    akt = baum
+    while not akt.ist_blatt():
+        if zeichen in akt.links.inhalt:
+            code += '0'
+            akt = akt.links
+        elif zeichen in akt.rechts.inhalt:
+            code += '1'
+            akt = akt.rechts
+        else:
+            return ""
+    if zeichen == akt.inhalt:
+        return code
+    return ""

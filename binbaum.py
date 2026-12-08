@@ -4,6 +4,7 @@ class Knoten:
         self.rechts = None
         self.links = None
         self.haufigkeit = haufigkeit
+        
     def ist_blatt(self):
         if self.links or self.rechts:
             return False
