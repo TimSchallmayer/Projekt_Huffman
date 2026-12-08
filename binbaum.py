@@ -3,7 +3,11 @@ class Knoten:
         self.inhalt = inhalt
         self.rechts = None
         self.links = None
-        
+    def ist_blatt(self):
+        if self.links or self.rechts:
+            return False
+        return True  
+    
 class Binbaum:
     """
     Binaerbaum
@@ -46,7 +50,7 @@ class Binbaum:
     def get_kinder(self, tiefe, soll, baum):  
         if not baum:
             return ""     
-        if tiefe == soll and isinstance(baum.inhalt, str) and len(baum.inhalt) == 1:
+        if tiefe == soll and baum.ist_blatt():
             return baum.inhalt
         return f"{self.get_kinder(tiefe+1, soll, baum.links)}" + f"{self.get_kinder(tiefe+1, soll, baum.rechts)}"
 
