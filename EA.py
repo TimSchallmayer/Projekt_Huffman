@@ -35,7 +35,7 @@ def enter_klick():
     codierte_nachricht = ""
     for i in input:
         codierte_nachricht += zeichencode(baum.baum, i)
-    ersparnis = round(1 - (len(codierte_nachricht) / (len(input)*8)), 5)
+    ersparnis = round(1 - (len(codierte_nachricht) / (len(input)*8)), 5) * 100
     zeige_ausgaben(baumkey, codierte_nachricht, data, f"{ersparnis} %")
     return
 
