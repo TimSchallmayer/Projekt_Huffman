@@ -29,14 +29,23 @@ def zeige_ausgaben(baumkey, kodierte_nachricht, haeufigkeiten, ersparnis):
 
 def enter_klick():
     input = eingabe_var.get().lower()
-    data = haeufigkeit(input)
-    baum = erstelle_baum(data)
-    baumkey = baum.traversierung_baum()
-    codierte_nachricht = ""
-    for i in input:
-        codierte_nachricht += zeichencode(baum.baum, i)
-    ersparnis = round(1 - (len(codierte_nachricht) / (len(input)*8)), 5) * 100
-    zeige_ausgaben(baumkey, codierte_nachricht, data, f"{ersparnis} %")
+    ist_binaer = bool(input) and set(input).issubset({"0", "1"})
+    if ist_binaer == False:
+        data = haeufigkeit(input)
+        baum = erstelle_baum(data)
+        baumkey = baum.traversierung_baum()
+        codierte_nachricht = ""
+        for i in input:
+            codierte_nachricht += zeichencode(baum.baum, i)
+        code = format(len(baumkey), '08b') + ''.join(format(ord(char), '08b') for char in baumkey) + codierte_nachricht
+        ersparnis = round(1 - (len(code) / (len(input)*8)), 5) * 100
+        zeige_ausgaben(baumkey, code, data, f"{ersparnis} %")
+    else:
+        len_baum_key = int(input[:8], 2)
+        baumkey_temp = input[8:8+(len_baum_key*8)]
+        baumkey = ''.join(chr(int(baumkey_temp[i:i+8],2)) for i in range(0, (len_baum_key*8), 8))
+        
+        
     return
 
 

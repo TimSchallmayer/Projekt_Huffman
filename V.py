@@ -40,3 +40,9 @@ def zeichencode(baum, zeichen):
     if zeichen == akt.inhalt:
         return code
     return ""
+def baum_bauen(baumkey):
+    baumliste = ""
+    for i in baumkey:
+        if i.isalpha():
+            baumliste.join(i)
+    baumliste[::-1]
