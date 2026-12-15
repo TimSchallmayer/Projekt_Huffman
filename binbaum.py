@@ -4,12 +4,20 @@ class Knoten:
         self.rechts = None
         self.links = None
         self.haufigkeit = haufigkeit
+        self.oben = None
         
     def ist_blatt(self):
         if self.links or self.rechts:
             return False
         return True  
-    
+    def tiefe_knoten(self):
+        return max(self.hilfe_tief(self.links), self.hilfe_tief(self.rechts))
+
+    def hilfe_tief(self, k):
+        if k == None:
+            return 0
+        return 1 + max(self.hilfe_tief(k.links), self.hilfe_tief(k.rechts))
+
 class Binbaum:
     """
     Binaerbaum
