@@ -1,4 +1,4 @@
-Copyright (c) 2026 Tim Schallmayer and Christian Polzin
+Copyright (c) 2026 Tim Schallmayer, Carlo Liefke, Alex Scharf and Alec Lindhorst.
 
 All rights reserved.
 
