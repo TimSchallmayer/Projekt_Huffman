@@ -44,8 +44,9 @@ def enter_klick():
         len_baum_key = int(input[:8], 2)
         baumkey_temp = input[8:8+(len_baum_key*8)]
         baumkey = ''.join(chr(int(baumkey_temp[i:i+8],2)) for i in range(0, (len_baum_key*8), 8))
-        
-        
+        baum = baum_bauen(baumkey)
+        ergebnis = dekodiere(input[8+(len_baum_key*8):], baum)
+        zeige_ausgaben(baumkey, ergebnis, None, "")
     return
 
 

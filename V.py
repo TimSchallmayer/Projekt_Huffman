@@ -89,6 +89,6 @@ def baum_bauen(baumkey):
         akt.inhalt = i
         akt = akt.oben
         akt_ebene -= 1
-    return baum.baum
+    return baum
         
     
